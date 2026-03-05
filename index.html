@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:white;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+/* الكلام أعلى الشاشة */
+#text{
+    position:absolute;
+    top:20px; /* قريب من الأعلى */
+    width:100%;
+    text-align:center;
+}
+
+#text span{
+    font-size:50px; /* حجم أصغر */
+    color:black;
+    opacity:0;
+    animation:show 0.3s forwards; /* ظهور سريع */
+}
+
+@keyframes show{
+    to{
+        opacity:1;
+    }
+}
+
+/* القلوب */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:30px; /* حجم أصغر */
+    animation:float 7s linear infinite; /* حركة أبطأ */
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(110vh); /* تبدأ من تحت الشاشة */
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh); /* تصعد فوق الشاشة */
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<script>
+let message="I LOVE YOU RO7I MALOKAA ❤️";
+let container=document.getElementById("text");
+
+message.split("").forEach((letter,i)=>{
+    let span=document.createElement("span");
+    span.textContent=letter;
+    span.style.animationDelay=i*0.1+"s"; // الحروف تطلع واحدة وراء الثانية
+    container.appendChild(span);
+});
+
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px"; 
+    heart.style.animationDuration=(6+Math.random()*3)+"s"; // أبطأ شوي
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+}
+
+setInterval(createHeart,150); // قلوب أكثر، لكنها أبطأ
+</script>
+
+</body>
+</html>
